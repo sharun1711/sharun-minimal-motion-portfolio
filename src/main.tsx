@@ -1,4 +1,3 @@
-
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
@@ -10,19 +9,41 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const lenis = new Lenis({
-  duration: 1.2,
-  smoothWheel: true,
-  wheelMultiplier: 1,
-});
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
-lenis.on("scroll", ScrollTrigger.update);
+let lenisInstance: Lenis | null = null;
 
-gsap.ticker.add((time) => {
-  lenis.raf(time * 1000);
-});
+if (!prefersReducedMotion) {
+  lenisInstance = new Lenis({
+    duration: 1.15,
+    smoothWheel: true,
+    wheelMultiplier: 1,
+  });
 
-gsap.ticker.lagSmoothing(0);
+  lenisInstance.on("scroll", ScrollTrigger.update);
+
+  gsap.ticker.add((time) => {
+    lenisInstance?.raf(time * 1000);
+  });
+
+  gsap.ticker.lagSmoothing(0);
+}
+
+export function scrollToSection(sectionId: string) {
+  const target = document.getElementById(sectionId);
+  if (!target) return;
+
+  if (lenisInstance) {
+    lenisInstance.scrollTo(target, { duration: 1.1 });
+  } else {
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }
+}
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
