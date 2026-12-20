@@ -299,6 +299,8 @@ export const certifications: CertificationItem[] = [
     title: "Agentic AI Certified Foundations Associate",
     issuer: "Oracle",
     kind: "Certification",
+    year: "2026",
+    image: "/certificates/oracle-agentic-ai.png",
     suggestedFile: "public/certificates/oracle-agentic-ai.png",
   },
   {
@@ -306,13 +308,16 @@ export const certifications: CertificationItem[] = [
     title: "Develop GenAI Apps with Gemini and Streamlit",
     issuer: "Google Cloud",
     kind: "Skill Badge",
-    suggestedFile: "public/certificates/google-cloud-genai-streamlit.png",
+    image: "/certificates/google-cloud-genai-streamlit1.png",
+    suggestedFile: "public/certificates/google-cloud-genai-streamlit1.png",
   },
   {
     id: "ibm-web-dev",
     title: "Web Development Fundamentals",
     issuer: "IBM SkillsBuild",
     kind: "Course Certificate",
+    year: "2026",
+    image: "/certificates/ibm-web-development.png",
     suggestedFile: "public/certificates/ibm-web-development.png",
   },
   {
@@ -320,6 +325,8 @@ export const certifications: CertificationItem[] = [
     title: "Career Essentials in Generative AI",
     issuer: "Microsoft and LinkedIn",
     kind: "Course Certificate",
+    year: "2026",
+    image: "/certificates/microsoft-linkedin-genai.png",
     suggestedFile: "public/certificates/microsoft-linkedin-genai.png",
   },
   {
@@ -328,6 +335,7 @@ export const certifications: CertificationItem[] = [
     issuer: "Google",
     kind: "Certification",
     year: "2026",
+    image: "/certificates/google-analytics-2026.png",
     suggestedFile: "public/certificates/google-analytics-2026.png",
   },
   {
@@ -335,7 +343,27 @@ export const certifications: CertificationItem[] = [
     title: "Effective Leadership",
     issuer: "HP LIFE",
     kind: "Course Certificate",
+    year: "2026",
+    image: "/certificates/hp-effective-leadership.png",
     suggestedFile: "public/certificates/hp-effective-leadership.png",
+  },
+  {
+    id: "aws-academy-genai",
+    title: "AWS Academy Graduate — Generative AI Foundations",
+    issuer: "AWS Academy",
+    kind: "Course Certificate",
+    year: "2025",
+    image: "/certificates/aws-academy-genai.png",
+    suggestedFile: "public/certificates/aws-academy-genai.png",
+  },
+  {
+    id: "redhat-linux-rh104",
+    title: "Getting Started with Linux Fundamentals (RH104)",
+    issuer: "Red Hat",
+    kind: "Course Certificate",
+    year: "2025",
+    image: "/certificates/1769256837696.png",
+    suggestedFile: "public/certificates/1769256837696.png",
   },
 ];
 

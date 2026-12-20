@@ -11,16 +11,29 @@ export default function CertificationsSection() {
   const [pinnedId, setPinnedId] = useState<string | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [isMobileLayout, setIsMobileLayout] = useState(false);
+  const [supportsHover, setSupportsHover] = useState(true);
 
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 760px)");
-    const sync = () => setIsMobileLayout(media.matches);
+    const mobileMedia = window.matchMedia("(max-width: 760px)");
+    const hoverMedia = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const sync = () => {
+      setIsMobileLayout(mobileMedia.matches);
+      const allowHover = !mobileMedia.matches && hoverMedia.matches;
+      setSupportsHover(allowHover);
+      if (!allowHover) {
+        setHoveredId(null);
+      }
+    };
     sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
+    mobileMedia.addEventListener("change", sync);
+    hoverMedia.addEventListener("change", sync);
+    return () => {
+      mobileMedia.removeEventListener("change", sync);
+      hoverMedia.removeEventListener("change", sync);
+    };
   }, []);
 
-  const activeId = pinnedId ?? hoveredId ?? focusedId;
+  const activeId = hoveredId ?? pinnedId ?? focusedId;
   const activeCert =
     certifications.find((cert) => cert.id === activeId) ?? null;
 
@@ -98,7 +111,10 @@ export default function CertificationsSection() {
             type="button"
             className="certificate-preview-close"
             aria-label="Close certificate preview"
-            onClick={closePreview}
+            onClick={(e) => {
+              e.stopPropagation();
+              closePreview();
+            }}
           >
             <X size={16} strokeWidth={1.75} aria-hidden="true" />
           </button>
@@ -110,7 +126,6 @@ export default function CertificationsSection() {
               src={cert.image}
               alt={`${cert.title} certificate from ${cert.issuer}`}
               className="certificate-preview-img"
-              loading="lazy"
               onError={() =>
                 setFailedImages((prev) => ({ ...prev, [cert.id]: true }))
               }
@@ -147,12 +162,12 @@ export default function CertificationsSection() {
                 aria-expanded={isActive}
                 aria-label={`${cert.title} — ${cert.issuer}. Activate to preview certificate.`}
                 onPointerEnter={(e) => {
-                  if (e.pointerType === "mouse") {
+                  if (supportsHover && e.pointerType === "mouse") {
                     setHoveredId(cert.id);
                   }
                 }}
                 onPointerLeave={(e) => {
-                  if (e.pointerType === "mouse") {
+                  if (supportsHover && e.pointerType === "mouse") {
                     setHoveredId((cur) => (cur === cert.id ? null : cur));
                   }
                 }}

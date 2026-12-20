@@ -899,13 +899,13 @@ h1 {
 .certificate-preview-panel {
   margin-top: 24px;
   padding: 28px 32px;
-  animation: certificatePreviewReveal 0.32s var(--ease-smooth) both;
+  animation: certificatePreviewReveal 0.24s var(--ease-smooth) both;
 }
 
 @keyframes certificatePreviewReveal {
   from {
-    opacity: 0;
-    transform: scale(0.97) translateY(8px);
+    opacity: 0.2;
+    transform: scale(0.98) translateY(6px);
   }
   to {
     opacity: 1;
@@ -947,8 +947,9 @@ h1 {
 
 .certificate-preview-close {
   position: relative;
-  width: 36px;
-  height: 36px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1px solid var(--glass-border);
   background: var(--glass-pill-bg);
@@ -989,11 +990,14 @@ h1 {
 }
 
 .certificate-preview-img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  height: auto;
   max-height: 430px;
   object-fit: contain;
   display: block;
   border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(65, 50, 38, 0.12);
 }
 
 .certificate-preview-placeholder {
